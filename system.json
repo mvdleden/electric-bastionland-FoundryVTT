@@ -2,6 +2,7 @@
   "id": "electricbastionland",
   "title": "Electric Bastionland",
   "description": "The Electric Bastionland system for FoundryVTT!",
+  "version": "[version]",
   "authors": [
     {
       "name": "mvdleden",
@@ -36,7 +37,6 @@
       "path": "lang/ru.json"
     }
   ],
-  "version": "[version]",
   "compatibility": {
     "minimum": "12",
     "verified": "14"
