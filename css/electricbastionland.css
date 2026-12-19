@@ -231,6 +231,11 @@ h2.failed-career input {
     display: block;
 }
 
+.electricbastionland .deprived-checkbox {
+    align-self: center;
+    margin-inline: auto;
+}
+
 .electricbastionland .editor {
     height: 100%;
 }

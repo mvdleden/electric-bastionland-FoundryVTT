@@ -2,11 +2,11 @@
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
  */
-export class ElectricBastionlandItem extends Item {
+export class ElectricBastionlandItem extends (foundry.documents?.Item ?? Item) {
     /**
      * Augment the basic Item data model with additional dynamic data.
      */
-    prepareData () {
+    prepareData() {
         super.prepareData();
 
         // Get the Item's data

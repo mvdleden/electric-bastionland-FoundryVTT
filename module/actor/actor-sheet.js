@@ -2,16 +2,16 @@
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
  */
-export class ElectricBastionlandActorSheet extends ActorSheet {
+export class ElectricBastionlandActorSheet extends (foundry.appv1?.sheets?.ActorSheet ?? ActorSheet) {
     /** @override */
-    static get defaultOptions () {
+    static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             classes: [
                 "electricbastionland",
                 "sheet",
                 "actor"
             ],
-            template: "systems/electricbastionland/templates/actor/actor-sheet.html",
+            template: "systems/electricbastionland/templates/actor/actor-sheet.hbs",
             width: 600,
             height: 600,
             tabs: [
@@ -26,19 +26,24 @@ export class ElectricBastionlandActorSheet extends ActorSheet {
 
     /* -------------------------------------------- */
     /** @override */
-    getData () {
-        const context = super.getData();
-        context.system = context.actor.system;
+    async getData() {
+        const context = await super.getData();
+        context.system = this.actor.system;
+        const editor = foundry.applications?.ux?.TextEditor ?? TextEditor;
+        context.enrichedBiography = await editor.enrichHTML(context.system.biography ?? "", {
+            secrets: this.actor.isOwner,
+            relativeTo: this.actor
+        });
 
         return context;
     }
 
     /** @override */
-    activateListeners (html) {
+    activateListeners(html) {
         super.activateListeners(html);
 
         // Everything below here is only needed if the sheet is editable
-        if ( !this.options.editable ) return;
+        if (!this.options.editable) return;
 
         // Handle rollable items and attributes
         html.find(".rollable").on("click", this._onItemRoll.bind(this));
@@ -79,16 +84,14 @@ export class ElectricBastionlandActorSheet extends ActorSheet {
 
         html.find('.restore')
             .click(async ev => {
-                await this.actor.update({'system.abilities.STR.value': this.actor.system.abilities.STR.max});
-                await this.actor.update({'system.abilities.DEX.value': this.actor.system.abilities.DEX.max});
-                await this.actor.update({'system.abilities.CHA.value': this.actor.system.abilities.CHA.max});
+                await this.actor.update({
+                    'system.abilities.STR.value': this.actor.system.abilities.STR.max,
+                    'system.abilities.DEX.value': this.actor.system.abilities.DEX.max,
+                    'system.abilities.CHA.value': this.actor.system.abilities.CHA.max
+                });
             });
 
-        html.find('.luck')
-            .click(ev => {
-                let roll = new Roll('1d6');
-                roll.roll();
-            });
+
     }
 
     /* -------------------------------------------- */
@@ -98,7 +101,7 @@ export class ElectricBastionlandActorSheet extends ActorSheet {
      * @param {Event} event   The originating click event
      * @private
      */
-    _onItemCreate (event) {
+    _onItemCreate(event) {
         event.preventDefault();
         const header = event.currentTarget;
         // Get the type of item to create.
@@ -125,22 +128,24 @@ export class ElectricBastionlandActorSheet extends ActorSheet {
      * @param {Event} event   The originating click event
      * @private
      */
-    _onItemRoll (event) {
+    _onItemRoll(event) {
         event.preventDefault();
         const element = event.currentTarget;
         const dataset = element.dataset;
 
         if (dataset.roll) {
-            let roll = new Roll(dataset.roll, this.actor.system);
+            const RollClass = foundry.dice?.Roll ?? Roll;
+            const MessageClass = foundry.documents?.ChatMessage ?? ChatMessage;
+            const roll = new RollClass(dataset.roll, this.actor.getRollData());
             let label = dataset.label || '';
             return roll.roll().then(async result => {
                 const messageData = {
-                    speaker: ChatMessage.getSpeaker({actor: this.actor}),
+                    speaker: MessageClass.getSpeaker({actor: this.actor}),
                     flavor: label,
                 };
                 if (dataset.rollType === "ability") {
                     messageData.content = await result.render({
-                        template: "systems/electricbastionland/templates/chat/ability-roll.html",
+                        template: "systems/electricbastionland/templates/chat/ability-roll.hbs",
                     });
                 }
                 return result.toMessage(messageData);

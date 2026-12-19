@@ -41,7 +41,17 @@
     "sheets": {
       "character": "Electric Bastionland Character Sheet",
       "item": "Electric Bastionland Item Sheet"
-    }
+    },
+    "debt": "Debt",
+    "debtOwedTo": "Debt owed to",
+    "scars": "Scars",
+    "hpDescription": "HP notes",
+    "poundsDescription": "Money notes",
+    "current": "Current",
+    "maximum": "Maximum",
+    "characterDetails": "Character details",
+    "portrait": "Character portrait",
+    "equipmentEmpty": "No equipment yet. Add an item to get started."
   },
   "TYPES": {
     "Actor": {

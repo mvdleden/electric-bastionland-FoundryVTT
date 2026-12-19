@@ -2,7 +2,7 @@
  * Extend the basic ItemSheet with some very simple modifications
  * @extends {ItemSheet}
  */
-export class ElectricBastionlandItemSheet extends ItemSheet {
+export class ElectricBastionlandItemSheet extends (foundry.appv1?.sheets?.ItemSheet ?? ItemSheet) {
 
     /** @override */
     static get defaultOptions() {
@@ -16,15 +16,20 @@ export class ElectricBastionlandItemSheet extends ItemSheet {
     /** @override */
     get template() {
         const path = "systems/electricbastionland/templates/item";
-        return `${path}/item-sheet.html`;
+        return `${path}/item-sheet.hbs`;
     }
 
     /* -------------------------------------------- */
 
     /** @override */
-    getData() {
-        const context = super.getData();
-        context.system = context.item.system;
+    async getData() {
+        const context = await super.getData();
+        context.system = this.item.system;
+        const editor = foundry.applications?.ux?.TextEditor ?? TextEditor;
+        context.enrichedDescription = await editor.enrichHTML(context.system.description ?? "", {
+            secrets: this.item.isOwner,
+            relativeTo: this.item
+        });
         return context;
     }
 

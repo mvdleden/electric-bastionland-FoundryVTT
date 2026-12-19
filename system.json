@@ -46,7 +46,10 @@
     "module/electricbastionland.js"
   ],
   "styles": [
-    "css/electricbastionland.css"
+    "css/electricbastionland.css",
+    "css/actor-sheet.css",
+    "css/item-sheet.css",
+    "css/chat.css"
   ],
   "relationships": [],
   "manifest": "https://raw.githubusercontent.com/mvdleden/electric-bastionland-FoundryVTT/master/system.json",

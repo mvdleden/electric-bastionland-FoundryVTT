@@ -1,0 +1,40 @@
+<form class="{{ cssClass }} item-sheet" autocomplete="off">
+    <header class="item-sheet-header">
+        <img class="item-portrait" src="{{ item.img }}" data-edit="img" title="{{ item.name }}" alt="{{ item.name }}"
+             width="112" height="112"/>
+        <div class="item-identity">
+            <div class="item-kicker">ELECTRIC BASTIONLAND / {{ localize 'EBL.items' }}</div>
+            <label class="item-name-label" for="{{ item.id }}-name">{{ localize 'EBL.itemName' }}</label>
+            <input id="{{ item.id }}-name" class="item-title" name="name" type="text" value="{{ item.name }}"
+                   placeholder="{{ localize 'EBL.itemName' }}"/>
+        </div>
+    </header>
+
+    <div class="item-traits">
+        <label><input type="checkbox" name="system.bulky" {{ checked system.bulky }} data-dtype="Boolean"/>
+            <span>{{ localize 'EBL.bulky' }}</span></label>
+        <label><input type="checkbox" name="system.equipped" {{ checked system.equipped }} data-dtype="Boolean"/>
+            <span>{{ localize 'EBL.equipped' }}</span></label>
+        <label><input type="checkbox" name="system.blast" {{ checked system.blast }} data-dtype="Boolean"/>
+            <span>{{ localize 'EBL.blast' }}</span></label>
+    </div>
+
+    <div class="item-stats">
+        <label><span>{{ localize 'EBL.quantity' }}</span><input type="number" name="system.quantity"
+                                                                value="{{ system.quantity }}"
+                                                                data-dtype="Number"/></label>
+        <label><span>{{ localize 'EBL.numberOfUses' }}</span><input type="number" name="system.numberOfUses"
+                                                                    value="{{ system.numberOfUses }}"
+                                                                    data-dtype="Number"/></label>
+        <label><span>{{ localize 'EBL.armour' }}</span><input type="number" name="system.armour"
+                                                              value="{{ system.armour }}" data-dtype="Number"/></label>
+        <label><span>{{ localize 'EBL.damage' }}</span><input type="text" name="system.damageFormula"
+                                                              value="{{ system.damageFormula }}"/></label>
+    </div>
+
+    <section class="item-description" aria-label="{{ localize 'EBL.description' }}">
+        <h2>{{ localize 'EBL.description' }}</h2>
+        <prose-mirror name="system.description" value="{{ system.description }}" toggled
+                      {{#unless editable}}disabled{{/unless}}>{{{ enrichedDescription }}}</prose-mirror>
+    </section>
+</form>

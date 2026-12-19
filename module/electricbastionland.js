@@ -1,18 +1,22 @@
 // Import Modules
-import { ElectricBastionlandActor } from "./actor/actor.js";
-import { ElectricBastionlandActorSheet } from "./actor/actor-sheet.js";
-import { ElectricBastionlandItem } from "./item/item.js";
-import { ElectricBastionlandItemSheet } from "./item/item-sheet.js";
+import {ElectricBastionlandActor} from "./actor/actor.js";
+import {ElectricBastionlandActorSheet} from "./actor/actor-sheet.js";
+import {ElectricBastionlandItem} from "./item/item.js";
+import {ElectricBastionlandItemSheet} from "./item/item-sheet.js";
 
 Hooks.once('init', async function () {
     // Register sheet application classes
-    Actors.unregisterSheet("core", ActorSheet);
-    Actors.registerSheet("electricbastionland", ElectricBastionlandActorSheet, {
+    const actors = foundry.documents?.collections?.Actors ?? Actors;
+    const items = foundry.documents?.collections?.Items ?? Items;
+    const actorSheet = foundry.appv1?.sheets?.ActorSheet ?? ActorSheet;
+    const itemSheet = foundry.appv1?.sheets?.ItemSheet ?? ItemSheet;
+    actors.unregisterSheet("core", actorSheet);
+    actors.registerSheet("electricbastionland", ElectricBastionlandActorSheet, {
         makeDefault: true,
         label: "EBL.sheets.character"
     });
-    Items.unregisterSheet("core", ItemSheet);
-    Items.registerSheet("electricbastionland", ElectricBastionlandItemSheet, {
+    items.unregisterSheet("core", itemSheet);
+    items.registerSheet("electricbastionland", ElectricBastionlandItemSheet, {
         makeDefault: true,
         label: "EBL.sheets.item"
     });
@@ -48,10 +52,6 @@ Hooks.once('init', async function () {
 
     Handlebars.registerHelper('toLowerCase', function (str) {
         return str.toLowerCase();
-    });
-
-    Handlebars.registerHelper('boldIf', function (cond, options) {
-        return (cond) ? '<b>' + options.fn(this) + '</b>' : options.fn(this);
     });
 
 });

@@ -41,7 +41,17 @@
     "sheets": {
       "character": "Лист персонажа Electric Bastionland",
       "item": "Лист предмета Electric Bastionland"
-    }
+    },
+    "debt": "Общий долг",
+    "debtOwedTo": "Долг надо отдать",
+    "scars": "Шрамы",
+    "hpDescription": "Описание по ОЗ",
+    "poundsDescription": "Описание по фунтам",
+    "current": "Текущее",
+    "maximum": "Максимум",
+    "characterDetails": "Данные персонажа",
+    "portrait": "Портрет персонажа",
+    "equipmentEmpty": "Снаряжения пока нет. Добавьте первый предмет."
   },
   "TYPES": {
     "Actor": {

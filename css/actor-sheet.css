@@ -1,0 +1,356 @@
+.electricbastionland.sheet.actor .window-content {
+    display: block;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: #fff;
+    color: #171717;
+}
+
+.electricbastionland .character-sheet {
+    --ink: #171717;
+    --paper: #fff;
+    display: block;
+    min-width: 0;
+    padding: 18px;
+    font-family: Arial, sans-serif;
+    color: var(--ink);
+}
+
+.character-sheet .character-header {
+    display: flex;
+    gap: 14px;
+    align-items: stretch;
+    margin-bottom: 14px;
+}
+
+.character-sheet .character-portrait {
+    flex: 0 0 117px;
+    width: 117px;
+    height: 117px;
+    object-fit: cover;
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.character-sheet .character-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.character-sheet .sheet-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    margin-bottom: 5px;
+}
+
+.character-sheet .sheet-kicker span {
+    color: #8a332b;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.character-sheet .field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.character-sheet input.character-name {
+    height: 37px;
+    width: 100%;
+    padding: 2px 7px;
+    margin: 2px 0 5px;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.character-sheet input.career-input {
+    height: 25px;
+    width: 100%;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+}
+
+.character-sheet .ability-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.character-sheet .ability-card {
+    min-width: 0;
+    border: 3px solid var(--ink);
+    background: #fff;
+    text-align: center;
+}
+
+.character-sheet button.ability-roll {
+    display: block;
+    width: 100%;
+    min-height: 31px;
+    margin: 0;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.character-sheet .ability-values, .character-sheet .vital-values {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+}
+
+.character-sheet .ability-values input, .character-sheet .vital-values input {
+    flex: 0 0 min(43px, 40%);
+    width: min(43px, 40%);
+    height: auto;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid #444;
+    border-radius: 50%;
+    background: #fff;
+    text-align: center;
+    font-size: 21px;
+}
+
+.character-sheet .vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 7px;
+}
+
+.character-sheet .vital-block {
+    min-width: 0;
+    border: 3px solid var(--ink);
+    background: #fff;
+    text-align: center;
+}
+
+.character-sheet .block-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 31px;
+    padding: 4px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.character-sheet .vital-number {
+    display: block;
+    width: 100%;
+    height: 59px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 25px;
+    line-height: 43px;
+}
+
+.character-sheet .bulky-warning {
+    color: #fff;
+    background: #a02720;
+    padding: 0 5px;
+}
+
+.character-sheet .deprived-control {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+}
+
+.character-sheet .deprived-control input {
+    margin: 0;
+}
+
+.character-sheet .sheet-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin: 8px 0 14px;
+}
+
+.character-sheet .sheet-actions button {
+    min-height: 36px;
+    margin: 0;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.character-sheet .sheet-actions button:hover, .character-sheet button.ability-roll:hover {
+    background: #444;
+    color: #fff;
+    text-shadow: none;
+}
+
+.character-sheet button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.character-sheet .character-notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+}
+
+.character-sheet .note-field, .character-sheet .debt-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 2px solid var(--ink);
+    background: #fff;
+}
+
+.character-sheet .note-field span, .character-sheet .debt-field span {
+    padding: 4px 6px;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.character-sheet .note-field textarea {
+    width: 100%;
+    min-height: 62px;
+    resize: vertical;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font: inherit;
+}
+
+.character-sheet .note-field input {
+    width: 100%;
+    height: 42px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 18px;
+}
+
+.character-sheet .debt-to {
+    grid-column: span 2;
+}
+
+.character-sheet .debt-field {
+    border-style: dashed;
+    text-align: center;
+}
+
+.character-sheet .debt-field input {
+    width: 100%;
+    height: 42px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 21px;
+}
+
+.character-sheet .sheet-tabs {
+    margin-top: 15px;
+    border-color: var(--ink);
+    font-size: 14px;
+}
+
+.character-sheet .sheet-tabs .item {
+    cursor: pointer;
+}
+
+.character-sheet .sheet-body, .character-sheet .sheet-body .tab {
+    height: auto;
+    min-height: 130px;
+}
+
+.character-sheet .sheet-body prose-mirror {
+    display: block;
+    min-height: 130px;
+}
+
+.character-sheet .items-list .item-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    flex-basis: auto;
+}
+
+.character-sheet .items-list button {
+    width: auto;
+    min-width: 30px;
+    min-height: 30px;
+    margin: 0;
+    padding: 2px 5px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    line-height: 1.2;
+}
+
+.character-sheet .items-list button:hover {
+    background: var(--ink);
+    color: #fff;
+    text-shadow: none;
+}
+
+.character-sheet .equipment-empty {
+    padding: 14px 0;
+}
+
+.character-sheet :is(input, textarea, button, a):focus-visible {
+    outline: 3px solid #a02720;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .character-sheet .character-header {
+        flex-wrap: wrap;
+    }
+
+    .character-sheet .character-portrait {
+        width: 84px;
+        height: 84px;
+        flex-basis: 84px;
+    }
+
+    .character-sheet .character-notes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .character-sheet .money-notes, .character-sheet .debt-to {
+        grid-column: span 2;
+    }
+}
