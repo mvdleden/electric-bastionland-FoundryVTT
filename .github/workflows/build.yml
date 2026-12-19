@@ -1,0 +1,66 @@
+name: Build system
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Run tests
+        run: npm test
+
+      - name: Validate version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(jq -er '.version | strings' package.json)
+          if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || [[ "$TAG" != "$version" ]]; then
+            echo "Tag $TAG must match the semantic version in package.json: $version" >&2
+            exit 1
+          fi
+
+      - name: Package system
+        run: |
+          version=$(jq -er '.version | strings' package.json)
+          jq --arg version "$version" \
+            'if .version != "[version]" or (.download | contains("[version]") | not) then
+               error("system.json must contain version placeholders")
+             else
+               .version = $version | .download |= gsub("\\[version\\]"; $version)
+             end' system.json > system.json.tmp
+          mv system.json.tmp system.json
+          zip -r electric-bastionland-FoundryVTT.zip system.json template.json LICENSE.txt README.md css lang lib module templates \
+            -x '*/tests/*' '*/node_modules/*' '*/.git/*'
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: electric-bastionland-${{ github.ref_name }}
+          path: electric-bastionland-FoundryVTT.zip
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "Release $TAG"
+            gh release upload "$TAG" system.json electric-bastionland-FoundryVTT.zip --clobber
+          else
+            gh release create "$TAG" system.json electric-bastionland-FoundryVTT.zip \
+              --verify-tag --title "Release $TAG" --generate-notes
+          fi
+

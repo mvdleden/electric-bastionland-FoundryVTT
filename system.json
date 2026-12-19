@@ -1,4 +1,5 @@
 {
+  "id": "electricbastionland",
   "title": "Electric Bastionland",
   "description": "The Electric Bastionland system for FoundryVTT!",
   "authors": [
@@ -35,9 +36,7 @@
       "path": "lang/ru.json"
     }
   ],
-  "url": "https://github.com/mvdleden/electric-bastionland-FoundryVTT/",
-  "license": "LICENSE.txt",
-  "version": "1.4.0",
+  "version": "[version]",
   "compatibility": {
     "minimum": "12",
     "verified": "14"
@@ -52,8 +51,10 @@
     "css/chat.css"
   ],
   "relationships": [],
-  "manifest": "https://raw.githubusercontent.com/mvdleden/electric-bastionland-FoundryVTT/master/system.json",
-  "download": "https://github.com/mvdleden/electric-bastionland-FoundryVTT/archive/1.3.0.zip",
-  "socket": false,
-  "id": "electricbastionland"
+  "license": "LICENSE.txt",
+  "readme": "README.md",
+  "url": "https://github.com/mvdleden/electric-bastionland-FoundryVTT/",
+  "manifest": "https://github.com/spechurkin/electric-bastionland-FoundryVTT/releases/latest/download/system.json",
+  "download": "https://github.com/spechurkin/electric-bastionland-FoundryVTT/releases/download/[version]/electric-bastionland-FoundryVTT.zip",
+  "socket": false
 }
