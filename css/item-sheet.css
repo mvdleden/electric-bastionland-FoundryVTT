@@ -16,6 +16,11 @@
     font-family: Arial, sans-serif;
 }
 
+.item-sheet input,
+.item-sheet button {
+    color: #171717;
+}
+
 .item-sheet .item-sheet-header {
     display: flex;
     gap: 14px;

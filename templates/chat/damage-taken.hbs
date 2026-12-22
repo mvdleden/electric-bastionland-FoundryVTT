@@ -1,0 +1,38 @@
+<div class="ebl-damage-card">
+    <div class="ebl-damage-summary">
+        <span>{{ localize "EBL.incomingDamage" amount=incoming }}</span>
+        {{#if ignoreArmour}}
+            <span>{{ localize "EBL.armourIgnored" }}</span>
+        {{else}}
+            <span>{{ localize "EBL.armourAbsorbed" armour=armour }}</span>
+        {{/if}}
+    </div>
+    <div class="ebl-damage-results">
+        {{#if hpDamage}}
+            <div>{{ localize "EBL.hpLost" amount=hpDamage remaining=newHp }}</div>
+        {{/if}}
+        {{#if strDamage}}
+            <div>{{ localize "EBL.strLost" amount=strDamage remaining=newStr }}</div>
+        {{/if}}
+        {{#unless totalApplied}}
+            <div>{{ localize "EBL.noDamageTaken" }}</div>
+        {{/unless}}
+    </div>
+    {{#if scar}}
+        <div class="ebl-damage-alert ebl-scar">{{ localize "EBL.scarTriggered" }}</div>
+    {{/if}}
+    {{#if dead}}
+        <div class="ebl-damage-alert ebl-dead">{{ localize "EBL.characterDead" }}</div>
+    {{else if criticalSaveRequired}}
+        <div class="ebl-damage-alert ebl-critical">
+            <div>{{ localize "EBL.criticalDamageNotice" }}</div>
+            <button type="button"
+                    class="ebl-chat-button"
+                    data-ebl-action="criticalSave"
+                    data-actor-uuid="{{ actorUuid }}">
+                <i class="fas fa-dice-d20" aria-hidden="true"></i>
+                {{ localize "EBL.rollCriticalSave" }}
+            </button>
+        </div>
+    {{/if}}
+</div>

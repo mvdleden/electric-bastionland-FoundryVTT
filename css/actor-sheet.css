@@ -18,6 +18,12 @@
     color: var(--ink);
 }
 
+.character-sheet input,
+.character-sheet textarea,
+.character-sheet button {
+    color: var(--ink);
+}
+
 .character-sheet .character-header {
     display: flex;
     gap: 14px;
@@ -96,7 +102,10 @@
 }
 
 .character-sheet button.ability-roll {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     width: 100%;
     min-height: 31px;
     margin: 0;
@@ -111,7 +120,8 @@
     text-transform: uppercase;
 }
 
-.character-sheet .ability-values, .character-sheet .vital-values {
+.character-sheet .ability-values,
+.character-sheet .vital-values {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -119,7 +129,8 @@
     padding: 8px 4px;
 }
 
-.character-sheet .ability-values input, .character-sheet .vital-values input {
+.character-sheet .ability-values input,
+.character-sheet .vital-values input {
     flex: 0 0 min(43px, 40%);
     width: min(43px, 40%);
     height: auto;
@@ -150,6 +161,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     min-height: 31px;
     padding: 4px;
     background: var(--ink);
@@ -184,6 +196,7 @@
     align-items: center;
     gap: 6px;
     font-weight: bold;
+    cursor: pointer;
 }
 
 .character-sheet .deprived-control input {
@@ -192,7 +205,7 @@
 
 .character-sheet .sheet-actions {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
     margin: 8px 0 14px;
 }
@@ -200,18 +213,30 @@
 .character-sheet .sheet-actions button {
     min-height: 36px;
     margin: 0;
+    padding: 4px 6px;
     border: 2px solid var(--ink);
     border-radius: 0;
     background: transparent;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
     line-height: 1.2;
 }
 
-.character-sheet .sheet-actions button:hover, .character-sheet button.ability-roll:hover {
+.character-sheet .sheet-actions button.take-damage {
+    border-color: #8a332b;
+    color: #8a332b;
+}
+
+.character-sheet .sheet-actions button:hover,
+.character-sheet button.ability-roll:hover {
     background: #444;
     color: #fff;
     text-shadow: none;
+}
+
+.character-sheet .sheet-actions button.take-damage:hover {
+    background: #8a332b;
+    color: #fff;
 }
 
 .character-sheet button:disabled {
@@ -225,7 +250,8 @@
     gap: 7px;
 }
 
-.character-sheet .note-field, .character-sheet .debt-field {
+.character-sheet .note-field,
+.character-sheet .debt-field {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -233,7 +259,8 @@
     background: #fff;
 }
 
-.character-sheet .note-field span, .character-sheet .debt-field span {
+.character-sheet .note-field span,
+.character-sheet .debt-field span {
     padding: 4px 6px;
     font-size: 13px;
     font-weight: bold;
@@ -244,6 +271,7 @@
 .character-sheet .note-field textarea {
     width: 100%;
     min-height: 62px;
+    padding: 4px 6px;
     resize: vertical;
     border: 0;
     border-radius: 0;
@@ -290,7 +318,8 @@
     cursor: pointer;
 }
 
-.character-sheet .sheet-body, .character-sheet .sheet-body .tab {
+.character-sheet .sheet-body,
+.character-sheet .sheet-body .tab {
     height: auto;
     min-height: 130px;
 }
@@ -298,6 +327,56 @@
 .character-sheet .sheet-body prose-mirror {
     display: block;
     min-height: 130px;
+    padding-top: 6px;
+}
+
+.character-sheet .items-list .item-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.character-sheet .items-list button.item-equip-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 28px;
+    padding: 2px 4px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.character-sheet .items-list button.item-equip-toggle:hover {
+    background: #efefef;
+    color: var(--ink);
+    text-decoration: underline;
+}
+
+.character-sheet .items-list button.item-uses {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 1px 6px;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    background: #f5f5f5;
+    font-size: 12px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.character-sheet .items-list button.item-uses:hover {
+    background: var(--ink);
+    color: #fff;
 }
 
 .character-sheet .items-list .item-controls {
@@ -305,10 +384,10 @@
     align-items: center;
     justify-content: flex-end;
     gap: 3px;
-    flex-basis: auto;
+    flex: 0 0 auto;
 }
 
-.character-sheet .items-list button {
+.character-sheet .items-list .item-controls button {
     width: auto;
     min-width: 30px;
     min-height: 30px;
@@ -320,7 +399,7 @@
     line-height: 1.2;
 }
 
-.character-sheet .items-list button:hover {
+.character-sheet .items-list .item-controls button:hover {
     background: var(--ink);
     color: #fff;
     text-shadow: none;
@@ -346,11 +425,16 @@
         flex-basis: 84px;
     }
 
+    .character-sheet .sheet-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .character-sheet .character-notes {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .character-sheet .money-notes, .character-sheet .debt-to {
+    .character-sheet .money-notes,
+    .character-sheet .debt-to {
         grid-column: span 2;
     }
 }

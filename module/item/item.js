@@ -1,19 +1,4 @@
 /**
- * Extend the basic Item with some very simple modifications.
- * @extends {Item}
+ * Extend the base Item document for Electric Bastionland.
  */
-export class ElectricBastionlandItem extends (foundry.documents?.Item ?? Item) {
-    /**
-     * Augment the basic Item data model with additional dynamic data.
-     */
-    prepareData() {
-        super.prepareData();
-
-        // Get the Item's data
-        const itemData = this;
-        const actorData = this.actor
-            ? this.actor
-            : {};
-        const data = this.system;
-    }
-}
+export class ElectricBastionlandItem extends foundry.documents.Item {}

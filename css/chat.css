@@ -87,3 +87,66 @@
     border: 2px solid #171717;
     border-radius: 0;
 }
+
+.ebl-damage-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.ebl-damage-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 6px;
+    border: 1px solid #171717;
+    background: #f5f5f5;
+    font-weight: 700;
+}
+
+.ebl-damage-results {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ebl-damage-alert {
+    padding: 6px 8px;
+    border: 2px solid #171717;
+    font-weight: 700;
+}
+
+.ebl-damage-alert.ebl-scar {
+    border-style: dashed;
+    background: #fff8e6;
+}
+
+.ebl-damage-alert.ebl-critical,
+.ebl-damage-alert.ebl-dead {
+    border-color: #8a332b;
+    background: #fdf0ef;
+    color: #8a332b;
+}
+
+.ebl-chat-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 6px;
+    padding: 5px 8px;
+    border: 2px solid #171717;
+    border-radius: 0;
+    background: #171717;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ebl-chat-button:hover {
+    background: #8a332b;
+    border-color: #8a332b;
+    color: #fff;
+}

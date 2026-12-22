@@ -41,7 +41,7 @@ jobs:
                .version = $version | .download |= gsub("\\[version\\]"; $version)
              end' system.json > system.json.tmp
           mv system.json.tmp system.json
-          zip -r electric-bastionland-FoundryVTT.zip system.json template.json LICENSE.txt README.md css lang lib module templates \
+          zip -r electric-bastionland-FoundryVTT.zip system.json LICENSE.txt README.md css lang module templates \
             -x '*/tests/*' '*/node_modules/*' '*/.git/*'
 
       - name: Upload build
