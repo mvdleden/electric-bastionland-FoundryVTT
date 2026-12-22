@@ -4,9 +4,6 @@
       "character"
     ],
     "character": {
-      "templates": [
-        "base"
-      ],
       "failedCareer": "",
       "biography": "",
       "deprived": false,
@@ -31,7 +28,12 @@
           "value": 10,
           "max": 10
         }
-      }
+      },
+      "debt": 10000,
+      "debtOwedTo": "",
+      "scars": "",
+      "hpDescription": "",
+      "poundsDescription": ""
     }
   },
   "Item": {

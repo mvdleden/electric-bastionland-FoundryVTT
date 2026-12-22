@@ -2,11 +2,11 @@
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
  * @extends {Actor}
  */
-export class ElectricBastionlandActor extends Actor {
+export class ElectricBastionlandActor extends (foundry.documents?.Actor ?? Actor) {
     /**
      * Augment the basic actor data with additional dynamic data.
      */
-    prepareData () {
+    prepareData() {
         super.prepareData();
         this.system.groups = this.system.groups || {};
         this.system.attributes = this.system.attributes || {};
@@ -17,7 +17,7 @@ export class ElectricBastionlandActor extends Actor {
     /**
      * Prepare Character type specific data
      */
-    _prepareCharacterData () {
+    _prepareCharacterData() {
         const data = this.system;
 
         // sum all armour for equipped items
@@ -43,7 +43,7 @@ export class ElectricBastionlandActor extends Actor {
     }
 
     /** @override */
-    getRollData () {
+    getRollData() {
         return super.getRollData();
     }
 }

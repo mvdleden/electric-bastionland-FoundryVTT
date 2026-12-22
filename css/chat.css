@@ -1,0 +1,89 @@
+/* Chat uses the same ink-and-paper treatment as the character sheet. */
+#chat-log .chat-message,
+#chat .chat-message {
+    background: #fff;
+    background-image: none;
+    color: #171717;
+    border: 2px solid #171717;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#chat-log .chat-message.whisper,
+#chat .chat-message.whisper,
+#chat-log .chat-message.blind,
+#chat .chat-message.blind {
+    background: #fff;
+    border-style: dashed;
+}
+
+#chat-log .chat-message .message-header,
+#chat .chat-message .message-header {
+    padding-bottom: 5px;
+    margin-bottom: 7px;
+    border-bottom: 2px solid #171717;
+    color: #171717;
+}
+
+#chat-log .chat-message .message-sender,
+#chat .chat-message .message-sender {
+    color: #171717;
+    font-weight: 800;
+}
+
+#chat-log .chat-message :is(.message-metadata, .message-timestamp, .message-delete),
+#chat .chat-message :is(.message-metadata, .message-timestamp, .message-delete) {
+    color: #343434;
+}
+
+#chat-log .chat-message .flavor-text,
+#chat .chat-message .flavor-text {
+    display: block;
+    margin-bottom: 7px;
+    color: #171717;
+    font-style: normal;
+    font-weight: 700;
+}
+
+#chat-log .chat-message :is(.dice-formula, .dice-total),
+#chat .chat-message :is(.dice-formula, .dice-total) {
+    border: 2px solid #171717;
+    border-radius: 0;
+    background: #fff;
+    color: #171717;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#chat-log .chat-message .dice-total,
+#chat .chat-message .dice-total {
+    background: #171717;
+    color: #fff;
+    font-weight: 800;
+}
+
+#chat-log .chat-message .dice-tooltip,
+#chat .chat-message .dice-tooltip {
+    color: #171717;
+}
+
+#chat-log .chat-message .dice-tooltip .dice-rolls .roll,
+#chat .chat-message .dice-tooltip .dice-rolls .roll {
+    color: #171717;
+    text-shadow: none;
+}
+
+#chat-log .chat-message :is(a, button):focus-visible,
+#chat .chat-message :is(a, button):focus-visible,
+#chat-form :is(textarea, button):focus-visible {
+    outline: 3px solid #171717;
+    outline-offset: 2px;
+}
+
+#chat-form textarea,
+#chat-message {
+    background: #fff;
+    color: #171717;
+    border: 2px solid #171717;
+    border-radius: 0;
+}

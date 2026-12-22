@@ -1,0 +1,155 @@
+<form class="{{ cssClass }} character-sheet" autocomplete="off">
+    <header class="character-header">
+        <img class="character-portrait" src="{{ actor.img }}" data-edit="img" title="{{ localize 'EBL.portrait' }}"
+             alt="{{ localize 'EBL.portrait' }}" width="112" height="112"/>
+        <div class="character-identity">
+            <div class="sheet-kicker">ELECTRIC BASTIONLAND <span> / </span> {{ localize 'EBL.characterDetails' }}</div>
+            <label class="field-label" for="{{ actor.id }}-name">{{ localize 'EBL.name' }}</label>
+            <input id="{{ actor.id }}-name" class="character-name" name="name" type="text" value="{{ actor.name }}"
+                   placeholder="{{ localize 'EBL.name' }}" data-dtype="String"/>
+            <label class="field-label" for="{{ actor.id }}-career">{{ localize 'EBL.failedCareer' }}</label>
+            <input id="{{ actor.id }}-career" class="career-input" name="system.failedCareer" type="text"
+                   value="{{ system.failedCareer }}" data-dtype="String"/>
+        </div>
+    </header>
+
+    <section class="ability-grid" aria-label="{{ localize 'EBL.characterDetails' }}">
+        {{#each system.abilities as |ability key|}}
+            <div class="ability-card">
+                <button type="button" class="ability-roll rollable" data-roll="1d20cs<@abilities.{{ key }}.value"
+                        data-roll-type="ability" data-label="{{ localize 'EBL.abilitySave'
+                                                                         ability=(localize (concat 'EBL.stats.' (toLowerCase key))) }}">
+                    {{ localize (concat 'EBL.stats.' (toLowerCase key)) }} <i class="fas fa-dice-d20"
+                                                                              aria-hidden="true"></i>
+                </button>
+                <div class="ability-values">
+                    <input type="number" name="system.abilities.{{ key }}.value" value="{{ ability.value }}"
+                           data-dtype="Number"
+                           aria-label="{{ localize (concat 'EBL.stats.' (toLowerCase key)) }} — {{ localize
+                                   'EBL.current' }}"/>
+                    <span aria-hidden="true">/</span>
+                    <input type="number" name="system.abilities.{{ key }}.max" value="{{ ability.max }}"
+                           data-dtype="Number"
+                           aria-label="{{ localize (concat 'EBL.stats.' (toLowerCase key)) }} — {{ localize
+                                   'EBL.maximum' }}"/>
+                </div>
+            </div>
+        {{/each}}
+    </section>
+
+    <section class="vitals-grid">
+        <div class="vital-block hp-block">
+            <span class="block-heading">{{ localize 'EBL.hpFull' }} {{#if system.tooBulky}}
+                <span class="bulky-warning" title="{{ localize 'EBL.tooBulky' }}">!</span>{{/if}}</span>
+            <div class="vital-values"><input type="number" name="system.hp.value" value="{{ system.hp.value }}"
+                                             data-dtype="Number"
+                                             aria-label="{{ localize 'EBL.hp' }} — {{ localize 'EBL.current' }}"/><span>/</span><input
+                    type="number" name="system.hp.max" value="{{ system.hp.max }}" data-dtype="Number"
+                    aria-label="{{ localize 'EBL.hp' }} — {{ localize 'EBL.maximum' }}"/></div>
+        </div>
+        <div class="vital-block"><label class="block-heading" for="{{ actor.id }}-pounds">&#163;</label><input
+                id="{{ actor.id }}-pounds" class="vital-number" type="number" name="system.pounds"
+                value="{{ system.pounds }}" data-dtype="Number"/></div>
+        <div class="vital-block"><span class="block-heading">{{ localize 'EBL.armour' }}</span>
+            <output class="vital-number">{{ system.armour }}</output>
+        </div>
+        <label class="deprived-control"><input type="checkbox" name="system.deprived" {{ checked system.deprived }}
+                                               data-dtype="Boolean"/> {{ localize 'EBL.deprived' }}</label>
+    </section>
+
+    <div class="sheet-actions">
+        <button type="button" class="rest" {{#if system.deprived}}disabled{{/if}}>{{ localize 'EBL.rest' }}</button>
+        <button type="button" class="restore">{{ localize 'EBL.restoreAbilities' }}</button>
+        <button type="button" class="luck rollable" data-roll="d6"
+                data-label="{{ localize 'EBL.luckRoll' }}">{{ localize 'EBL.luck' }}</button>
+    </div>
+
+    <section class="character-notes">
+        <label class="note-field"><span>{{ localize 'EBL.scars' }}</span><textarea
+                name="system.scars">{{ system.scars }}</textarea></label>
+        <label class="note-field"><span>{{ localize 'EBL.hpDescription' }}</span><textarea
+                name="system.hpDescription">{{ system.hpDescription }}</textarea></label>
+        <label class="note-field money-notes"><span>{{ localize 'EBL.poundsDescription' }}</span><textarea
+                name="system.poundsDescription">{{ system.poundsDescription }}</textarea></label>
+        <label class="note-field debt-to"><span>{{ localize 'EBL.debtOwedTo' }}</span><input type="text"
+                                                                                             name="system.debtOwedTo"
+                                                                                             value="{{ system.debtOwedTo }}"/></label>
+        <label class="debt-field"><span>{{ localize 'EBL.debt' }}</span><input type="number" name="system.debt"
+                                                                               value="{{ system.debt }}"
+                                                                               data-dtype="Number"/></label>
+    </section>
+
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item" data-tab="description">{{ localize 'EBL.description' }}</a>
+        <a class="item" data-tab="items">{{ localize 'EBL.items' }}</a>
+    </nav>
+    <section class="sheet-body">
+        <div class="tab biography" data-group="primary" data-tab="description">
+            <prose-mirror name="system.biography" value="{{ system.biography }}" toggled
+                          {{#unless editable}}disabled{{/unless}}>{{{ enrichedBiography }}}</prose-mirror>
+        </div>
+        <div class="tab items" data-group="primary" data-tab="items">
+            <ol class="items-list">
+                <li class="item flexrow item-header">
+                    <div class="item-name">{{ localize 'EBL.itemName' }} <i>({{ localize 'EBL.boldMeansEquipped' }})</i>
+                    </div>
+                    <div class="item-controls">
+                        <button type="button"
+                                class="item-control item-create"
+                                title="{{ localize 'EBL.createItem' }}"
+                                data-type="item">
+                            <i class="fas fa-plus"></i>
+                            {{ localize 'EBL.addItem' }}
+                        </button>
+                    </div>
+                </li>
+                {{#each actor.items as |item id|}}
+                    <li
+                            class="item flexrow"
+                            data-item-id="{{ item.id }}">
+					<span>
+						<span class="item-name">
+							{{ item.system.quantity }}
+                            {{#if item.system.equipped}}<strong>{{ item.name }}</strong>{{else}}{{ item.name }}{{/if}}
+						</span>
+                        {{#if item.system.bulky}}
+                            <span class="item-info">{{ localize 'EBL.bulky' }}</span>
+                        {{/if}}
+                        {{#if item.system.blast}}
+                            <span class="item-info">{{ localize 'EBL.blast' }}</span>
+                        {{/if}}
+                        {{#if item.system.armour}}
+                            <span class="item-info">{{ localize 'EBL.itemArmour' armour=item.system.armour }}</span>
+                        {{/if}}
+                        {{#if item.system.damageFormula}}
+                            <span class="item-info">{{ localize 'EBL.itemDamage'
+                                                                formula=item.system.damageFormula }}</span>
+                        {{/if}}
+					</span>
+                        <div class="item-controls">
+                            {{#if item.system.equipped}}
+                                {{#if item.system.damageFormula}}
+                                    <button type="button"
+                                            class="item-button rollable"
+                                            data-label="{{ localize 'EBL.damageWith' item=item.name }}"
+                                            data-roll="{{ item.system.damageFormula }}"
+                                            title="{{ localize 'EBL.rollDamage' }}">
+                                        <i class="fas fa-dice-d20"></i>
+                                    </button>
+                                {{/if}}
+                            {{/if}}
+                            <button type="button"
+                                    class="item-control item-edit"
+                                    title="{{ localize 'EBL.editItem' }}"><i class="fas fa-edit"></i></button>
+                            <button type="button"
+                                    class="item-control item-delete"
+                                    title="{{ localize 'EBL.deleteItem' }}"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </li>
+                {{else}}
+                    <li class="equipment-empty">{{ localize 'EBL.equipmentEmpty' }}</li>
+                {{/each}}
+            </ol>
+        </div>
+    </section>
+</form>
