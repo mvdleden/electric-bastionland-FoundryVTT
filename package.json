@@ -7,11 +7,11 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/spechurkin/electric-bastionland-FoundryVTT.git"
+    "url": "https://github.com/mvdleden/electric-bastionland-FoundryVTT.git"
   },
-  "homepage": "https://github.com/spechurkin/electric-bastionland-FoundryVTT#readme",
+  "homepage": "https://github.com/mvdleden/electric-bastionland-FoundryVTT#readme",
   "bugs": {
-    "url": "https://github.com/spechurkin/electric-bastionland-FoundryVTT/issues"
+    "url": "https://github.com/mvdleden/electric-bastionland-FoundryVTT/issues"
   },
   "engines": {
     "node": ">=20"

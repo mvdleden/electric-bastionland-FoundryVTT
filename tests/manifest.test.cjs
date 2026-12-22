@@ -10,8 +10,14 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 test('release manifest uses the package version in its download URL', () => {
     assert.match(pkg.version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
     assert.equal(manifest.version, '[version]');
-    assert.match(manifest.download, /\/\[version\]\/electric-bastionland-FoundryVTT\.zip$/);
+    assert.equal(manifest.manifest, 'https://github.com/mvdleden/electric-bastionland-FoundryVTT/releases/latest/download/system.json');
+    assert.match(manifest.download, /^https:\/\/github\.com\/mvdleden\/electric-bastionland-FoundryVTT\/releases\/download\/\[version\]\/electric-bastionland-FoundryVTT\.zip$/);
     assert.ok(manifest.download.replaceAll('[version]', pkg.version).includes(`/${pkg.version}/`));
+});
+
+test('ability saves succeed on equal to or under the ability score', () => {
+    const actorTemplate = fs.readFileSync(path.join(root, 'templates/actor/actor-sheet.hbs'), 'utf8');
+    assert.ok(actorTemplate.includes('data-roll="1d20cs<=@abilities.{{ key }}.value"'));
 });
 
 test('manifest entry points and Foundry template exist', () => {

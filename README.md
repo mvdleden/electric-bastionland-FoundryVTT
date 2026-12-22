@@ -16,7 +16,7 @@ for FoundryVTT
 2. Enter into Manifest URL:
 
 ```text
-https://github.com/spechurkin/electric-bastionland-FoundryVTT/releases/latest/download/system.json
+https://github.com/mvdleden/electric-bastionland-FoundryVTT/releases/latest/download/system.json
 ```
 
 ## Installation - Manual

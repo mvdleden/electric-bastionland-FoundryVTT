@@ -23,6 +23,10 @@
     {
       "name": "HoloLight17",
       "flags": {}
+    },
+    {
+      "name": "spechurkin",
+      "flags": {}
     }
   ],
   "languages": [
@@ -54,7 +58,12 @@
   "license": "LICENSE.txt",
   "readme": "README.md",
   "url": "https://github.com/mvdleden/electric-bastionland-FoundryVTT/",
-  "manifest": "https://github.com/spechurkin/electric-bastionland-FoundryVTT/releases/latest/download/system.json",
-  "download": "https://github.com/spechurkin/electric-bastionland-FoundryVTT/releases/download/[version]/electric-bastionland-FoundryVTT.zip",
+  "manifest": "https://github.com/mvdleden/electric-bastionland-FoundryVTT/releases/latest/download/system.json",
+  "download": "https://github.com/mvdleden/electric-bastionland-FoundryVTT/releases/download/[version]/electric-bastionland-FoundryVTT.zip",
+  "grid": {
+    "distance": 1.5,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "hp",
   "socket": false
 }

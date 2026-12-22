@@ -9,7 +9,7 @@ export class ElectricBastionlandItemSheet extends (foundry.appv1?.sheets?.ItemSh
         return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ["electricbastionland", "sheet", "item"],
             width: 500,
-            height: 440
+            height: 480
         });
     }
 
@@ -31,17 +31,6 @@ export class ElectricBastionlandItemSheet extends (foundry.appv1?.sheets?.ItemSh
             relativeTo: this.item
         });
         return context;
-    }
-
-    /* -------------------------------------------- */
-
-    /** @override */
-    setPosition(options = {}) {
-        const position = super.setPosition(options);
-        const sheetBody = this.element.find(".sheet-body");
-        const bodyHeight = position.height - 192;
-        sheetBody.css("height", bodyHeight);
-        return position;
     }
 
     /* -------------------------------------------- */
